@@ -35,33 +35,22 @@ html, body {
     padding: 12px;
     box-sizing: border-box;
 
-    opacity: 0;
-    transform: translateX(-10px);
-    pointer-events: none;
-
-    transition: 0.25s ease;
     overflow-y: auto;
+    display:none;
+}
+#settings.visible {
+    display: block;
 }
 
-#settings:hover {
-    opacity: 1;
-    transform: translateX(0);
-    pointer-events: auto;
-}
 
 #hoverZone {
     position: absolute;
-    left: 0;
+    right: 20px;
     top: 0;
-    width: 10%;
-    height: 100%;
+    width: 60px;
+    height: 30px;
 }
 
-#hoverZone:hover + #settings {
-    opacity: 1;
-    transform: translateX(0);
-    pointer-events: auto;
-}
 
 /* CANVAS */
 #canvas {
@@ -109,7 +98,7 @@ button:hover {
 
 <div id="container">
 
-    <div id="hoverZone"></div>
+    <button id="hoverZone" onclick="toggleSettings();">settings</button>
 
     <div id="settings">
         <h3>Settings</h3>
@@ -214,6 +203,12 @@ resetGrid();
 /* =========================
    UPDATE
 ========================= */
+function toggleSettings() {
+    let fff = document.getElementById('settings');
+    fff.classList.toggle('visible');
+}
+
+
 
 function update() {
     const newGrid = grid.slice();
